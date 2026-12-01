@@ -1,0 +1,33 @@
+# macOS and Xcode user state
+.DS_Store
+xcuserdata/
+*.xcuserstate
+
+# Generated binaries and diagnostics
+DerivedData/
+build/
+.build/
+*.app/
+*.xcarchive/
+*.xcresult/
+*.log
+
+# Local signing settings, credentials and profiles
+Local.xcconfig
+.env
+.env.*
+*.p8
+*.p12
+*.pfx
+*.key
+*.pem
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+
+# Private recorder state and calendar exports
+settings.json
+record.lock
+*.ics
+*.icbu

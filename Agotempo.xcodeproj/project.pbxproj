@@ -1,0 +1,291 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000007 /* Shared/Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000001 /* Shared/Recorder.swift */; };
+		000000000000000000000008 /* Shared/RecordAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002 /* Shared/RecordAction.swift */; };
+		000000000000000000000009 /* Widget/AgotempoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000003 /* Widget/AgotempoWidget.swift */; };
+		000000000000000000000013 /* Shared/Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000001 /* Shared/Recorder.swift */; };
+		000000000000000000000014 /* Shared/RecordAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002 /* Shared/RecordAction.swift */; };
+		000000000000000000000015 /* App/Agotempo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000F /* App/Agotempo.swift */; };
+		000000000000000000000017 /* AgotempoWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 000000000000000000000006 /* AgotempoWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8469D06930BEAD4F0041D4FF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000023 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00000000000000000000000E;
+			remoteInfo = AgotempoWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		000000000000000000000018 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				000000000000000000000017 /* AgotempoWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000024 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		000000000000000000000001 /* Shared/Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Recorder.swift; sourceTree = "<group>"; };
+		000000000000000000000002 /* Shared/RecordAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/RecordAction.swift; sourceTree = "<group>"; };
+		000000000000000000000003 /* Widget/AgotempoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget/AgotempoWidget.swift; sourceTree = "<group>"; };
+		000000000000000000000004 /* Widget/AgotempoWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget/AgotempoWidget.entitlements; sourceTree = "<group>"; };
+		000000000000000000000005 /* Widget/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Widget/Info.plist; sourceTree = "<group>"; };
+		000000000000000000000006 /* AgotempoWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = AgotempoWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000000F /* App/Agotempo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Agotempo.swift; sourceTree = "<group>"; };
+		000000000000000000000010 /* App/Agotempo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App/Agotempo.entitlements; sourceTree = "<group>"; };
+		000000000000000000000011 /* App/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
+		000000000000000000000012 /* Agotempo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Agotempo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		00000000000000000000001E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000006 /* AgotempoWidget.appex */,
+				000000000000000000000012 /* Agotempo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001F = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000001 /* Shared/Recorder.swift */,
+				000000000000000000000002 /* Shared/RecordAction.swift */,
+				000000000000000000000003 /* Widget/AgotempoWidget.swift */,
+				000000000000000000000004 /* Widget/AgotempoWidget.entitlements */,
+				000000000000000000000005 /* Widget/Info.plist */,
+				00000000000000000000000F /* App/Agotempo.swift */,
+				000000000000000000000010 /* App/Agotempo.entitlements */,
+				000000000000000000000011 /* App/Info.plist */,
+				000000000000000000000024 /* Signing.xcconfig */,
+				00000000000000000000001E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00000000000000000000000E /* AgotempoWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000000D /* Build configuration list for PBXNativeTarget "AgotempoWidget" */;
+			buildPhases = (
+				00000000000000000000000A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AgotempoWidget;
+			productName = AgotempoWidget;
+			productReference = 000000000000000000000006 /* AgotempoWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		00000000000000000000001D /* Agotempo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000001C /* Build configuration list for PBXNativeTarget "Agotempo" */;
+			buildPhases = (
+				000000000000000000000016 /* Sources */,
+				000000000000000000000018 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000019 /* PBXTargetDependency */,
+			);
+			name = Agotempo;
+			productName = Agotempo;
+			productReference = 000000000000000000000012 /* Agotempo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000023 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+			};
+			buildConfigurationList = 000000000000000000000022 /* Build configuration list for PBXProject "Agotempo" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ja,
+				Base,
+			);
+			mainGroup = 00000000000000000000001F;
+			productRefGroup = 00000000000000000000001E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00000000000000000000001D /* Agotempo */,
+				00000000000000000000000E /* AgotempoWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000000A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000007 /* Shared/Recorder.swift in Sources */,
+				000000000000000000000008 /* Shared/RecordAction.swift in Sources */,
+				000000000000000000000009 /* Widget/AgotempoWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000016 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000013 /* Shared/Recorder.swift in Sources */,
+				000000000000000000000014 /* Shared/RecordAction.swift in Sources */,
+				000000000000000000000015 /* App/Agotempo.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000000019 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00000000000000000000000E /* AgotempoWidget */;
+			targetProxy = 8469D06930BEAD4F0041D4FF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00000000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/AgotempoWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+
+				INFOPLIST_FILE = Widget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.agotempo.widget;
+				PRODUCT_NAME = AgotempoWidget;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+			};
+			name = Debug;
+		};
+		00000000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/AgotempoWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+
+				INFOPLIST_FILE = Widget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.agotempo.widget;
+				PRODUCT_NAME = AgotempoWidget;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+			};
+			name = Release;
+		};
+		00000000000000000000001A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Agotempo.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+
+				INFOPLIST_FILE = App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.agotempo;
+				PRODUCT_NAME = Agotempo;
+				SKIP_INSTALL = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = AGOTEMPO_APP;
+			};
+			name = Debug;
+		};
+		00000000000000000000001B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Agotempo.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+
+				INFOPLIST_FILE = App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.agotempo;
+				PRODUCT_NAME = Agotempo;
+				SKIP_INSTALL = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = AGOTEMPO_APP;
+			};
+			name = Release;
+		};
+		000000000000000000000020 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000024 /* Signing.xcconfig */;
+			buildSettings = {
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000024 /* Signing.xcconfig */;
+			buildSettings = {
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00000000000000000000000D /* Build configuration list for PBXNativeTarget "AgotempoWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000B /* Debug */,
+				00000000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000001C /* Build configuration list for PBXNativeTarget "Agotempo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000001A /* Debug */,
+				00000000000000000000001B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000022 /* Build configuration list for PBXProject "Agotempo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000020 /* Debug */,
+				000000000000000000000021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000023 /* Project object */;
+}
