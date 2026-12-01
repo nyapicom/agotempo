@@ -11,6 +11,29 @@ struct Setup: View {
     @StateObject private var model = SetupModel()
     var body: some View {
         Form {
+            Section("計測") {
+                if let run = model.state.session {
+                    Text(run.name).font(.headline)
+                    if let end = run.end {
+                        Text(end, style: .time)
+                    } else {
+                        Text(run.start, style: .timer).monospacedDigit()
+                    }
+                    Button(run.end == nil ? "終了" : "保存を再試行") {
+                        model.record { try Recorder.finish(sessionID: run.id.uuidString) }
+                    }
+                } else {
+                    Picker("行動", selection: Binding(get: { model.state.selected }, set: { name in
+                        model.record { try Recorder.select(name) }
+                    })) {
+                        ForEach(model.state.names, id: \.self) { Text($0).tag($0) }
+                    }
+                    Button("開始") {
+                        model.record { try Recorder.act(revision: model.state.revision.uuidString) }
+                    }.disabled(!model.authorized || model.state.calendarID == nil || model.state.names.isEmpty)
+                }
+                if let message = model.state.message { Text(message).foregroundStyle(.red) }
+            }
             Section("記録先") {
                 if model.authorized {
                     Picker("カレンダー", selection: Binding(get: {
@@ -20,7 +43,7 @@ struct Setup: View {
                         ForEach(model.calendars, id: \.calendarIdentifier) { c in
                             Text("\(c.source.title) ／ \(c.title)").tag(c.calendarIdentifier)
                         }
-                    }
+                    }.disabled(model.state.session?.calendarBacked == true)
                 } else {
                     Button("カレンダーへのアクセスを許可") {
                         Task { do {
@@ -63,7 +86,10 @@ struct Setup: View {
                 }
             }
             if !model.message.isEmpty { Text(model.message).foregroundStyle(.red) }
-        }.formStyle(.grouped).frame(minWidth: 400, minHeight: 300)
+        }.formStyle(.grouped)
+        #if os(macOS)
+        .frame(minWidth: 400, minHeight: 300)
+        #endif
         .alert("「\(model.deleting ?? "")」を削除しますか？", isPresented: Binding(
             get: { model.deleting != nil },
             set: { if !$0 { model.deleting = nil } }
@@ -75,7 +101,11 @@ struct Setup: View {
             model.refresh()
             WidgetCenter.shared.reloadTimelines(ofKind: Recorder.widgetKind)
         }.onChange(of: phase) { model.refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in model.refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in
+            let revision = model.state.revision
+            model.refresh()
+            if model.state.revision != revision { WidgetCenter.shared.reloadTimelines(ofKind: Recorder.widgetKind) }
+        }
     }
 }
 
@@ -127,6 +157,12 @@ struct Setup: View {
             confirmation = "「\(value)」を登録しました。"
             name = ""
         }
+    }
+
+    func record(_ action: () throws -> Void) {
+        do { try action(); message = "" } catch { message = error.localizedDescription }
+        refresh()
+        WidgetCenter.shared.reloadTimelines(ofKind: Recorder.widgetKind)
     }
 
     func refresh() {
