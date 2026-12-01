@@ -18,6 +18,8 @@ struct Settings: Codable {
 }
 
 enum Recorder {
+    static let widgetKind = "AgotempoRecorder"
+
     static func failure(_ message: String) -> NSError {
         NSError(domain: "Agotempo", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
     }
@@ -61,17 +63,14 @@ enum Recorder {
     static func act(revision: String) throws {
         try access { s, save in
             guard s.revision.uuidString == revision else { return }
+            // Older widget snapshots may still send this intent for an active session.
+            if let run = s.session {
+                try persistEnd(run, state: &s, save: save)
+                return
+            }
             s.revision = UUID()
             s.message = nil
-            if var run = s.session {
-                if run.end == nil { run.end = Date() }
-                s.session = run
-                try save(s)
-                do {
-                    try write(run, calendarID: s.calendarID)
-                    s.session = nil
-                } catch { s.message = error.localizedDescription }
-            } else if s.names.isEmpty {
+            if s.names.isEmpty {
                 s.message = "アプリで行動を登録してください。"
             } else if s.calendarID != nil {
                 s.session = Session(name: s.selected, start: Date())
@@ -79,6 +78,28 @@ enum Recorder {
             try save(s)
         }
     }
+    static func finish(sessionID: String) throws {
+        try access { state, save in
+            guard let run = state.session, run.id.uuidString == sessionID else { return }
+            try persistEnd(run, state: &state, save: save)
+        }
+    }
+
+    private static func persistEnd(_ session: Session, state: inout Settings,
+                                   save: (Settings) throws -> Void) throws {
+        var run = session
+        if run.end == nil { run.end = Date() }
+        state.session = run
+        state.revision = UUID()
+        state.message = nil
+        try save(state)
+        do {
+            try write(run, calendarID: state.calendarID)
+            state.session = nil
+        } catch { state.message = error.localizedDescription }
+        try save(state)
+    }
+
     private static func write(_ run: Session, calendarID: String?) throws {
         let store = EKEventStore()
         guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else {

@@ -71,8 +71,11 @@ struct Setup: View {
             Button("削除", role: .destructive) { model.remove(activity) }
             Button("取消", role: .cancel) {}
         }
-        .onAppear { model.refresh() }.onChange(of: phase) { model.refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)) { _ in model.refresh() }
+        .onAppear {
+            model.refresh()
+            WidgetCenter.shared.reloadTimelines(ofKind: Recorder.widgetKind)
+        }.onChange(of: phase) { model.refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in model.refresh() }
     }
 }
 

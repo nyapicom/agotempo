@@ -41,7 +41,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		000000000000000000000024 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		000000000000000000000001 /* Shared/Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Recorder.swift; sourceTree = "<group>"; };
 		000000000000000000000002 /* Shared/RecordAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/RecordAction.swift; sourceTree = "<group>"; };
 		000000000000000000000003 /* Widget/AgotempoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget/AgotempoWidget.swift; sourceTree = "<group>"; };
@@ -52,6 +51,7 @@
 		000000000000000000000010 /* App/Agotempo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App/Agotempo.entitlements; sourceTree = "<group>"; };
 		000000000000000000000011 /* App/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
 		000000000000000000000012 /* Agotempo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Agotempo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000024 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -179,7 +179,6 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = Widget/AgotempoWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-
 				INFOPLIST_FILE = Widget/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.local.agotempo.widget;
 				PRODUCT_NAME = AgotempoWidget;
@@ -194,7 +193,6 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = Widget/AgotempoWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-
 				INFOPLIST_FILE = Widget/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.local.agotempo.widget;
 				PRODUCT_NAME = AgotempoWidget;
@@ -209,7 +207,6 @@
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				CODE_SIGN_ENTITLEMENTS = App/Agotempo.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-
 				INFOPLIST_FILE = App/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.local.agotempo;
 				PRODUCT_NAME = Agotempo;
@@ -224,7 +221,6 @@
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				CODE_SIGN_ENTITLEMENTS = App/Agotempo.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-
 				INFOPLIST_FILE = App/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.local.agotempo;
 				PRODUCT_NAME = Agotempo;
