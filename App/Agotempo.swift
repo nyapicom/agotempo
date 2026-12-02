@@ -19,6 +19,9 @@ struct Setup: View {
                     } else {
                         Text(run.start, style: .timer).monospacedDigit()
                     }
+                    DisclosureGroup("計測の詳細") {
+                        Text(run.id.uuidString).font(.caption.monospaced()).textSelection(.enabled)
+                    }
                     Button(run.end == nil ? "終了" : "保存を再試行") {
                         model.record { try Recorder.finish(sessionID: run.id.uuidString) }
                     }
@@ -29,7 +32,7 @@ struct Setup: View {
                         ForEach(model.state.names, id: \.self) { Text($0).tag($0) }
                     }
                     Button("開始") {
-                        model.record { try Recorder.act(revision: model.state.revision.uuidString) }
+                        model.record { try Recorder.start(revision: model.state.revision.uuidString) }
                     }.disabled(!model.authorized || model.state.calendarID == nil || model.state.names.isEmpty)
                 }
                 if let message = model.state.message { Text(message).foregroundStyle(.red) }
@@ -44,6 +47,10 @@ struct Setup: View {
                             Text("\(c.source.title) ／ \(c.title)").tag(c.calendarIdentifier)
                         }
                     }.disabled(model.state.session?.calendarBacked == true)
+                    if model.calendars.first(where: { $0.calendarIdentifier == model.state.calendarID })?.type == .local {
+                        Text("このカレンダーは端末内に保存されます。引き継ぐには両端末で同じ同期カレンダーを選んでください。")
+                            .font(.callout)
+                    }
                 } else {
                     Button("カレンダーへのアクセスを許可") {
                         Task { do {
@@ -100,11 +107,19 @@ struct Setup: View {
         .onAppear {
             model.refresh()
             WidgetCenter.shared.reloadTimelines(ofKind: Recorder.widgetKind)
-        }.onChange(of: phase) { model.refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in
-            let revision = model.state.revision
+        }.onChange(of: phase) {
+            if phase == .active { model.store.refreshSourcesIfNecessary() }
             model.refresh()
-            if model.state.revision != revision { WidgetCenter.shared.reloadTimelines(ofKind: Recorder.widgetKind) }
+        }
+        .task(id: phase) {
+            guard phase == .active else { return }
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(30)) } catch { return }
+                model.refreshCalendarState()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in
+            model.refreshCalendarState()
         }
     }
 }
@@ -163,6 +178,12 @@ struct Setup: View {
         do { try action(); message = "" } catch { message = error.localizedDescription }
         refresh()
         WidgetCenter.shared.reloadTimelines(ofKind: Recorder.widgetKind)
+    }
+
+    func refreshCalendarState() {
+        let revision = state.revision
+        refresh()
+        if state.revision != revision { WidgetCenter.shared.reloadTimelines(ofKind: Recorder.widgetKind) }
     }
 
     func refresh() {

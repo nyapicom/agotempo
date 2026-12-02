@@ -10,7 +10,7 @@ struct RecordAction: AppIntent {
         revision = state.revision.uuidString
     }
     func perform() async throws -> some IntentResult {
-        try Recorder.act(revision: revision)
+        try Recorder.start(revision: revision)
         WidgetCenter.shared.reloadAllTimelines()
         return .result()
     }
